@@ -294,6 +294,30 @@
       color: var(--muted);
       animation: tickerMove 22s linear infinite;
     }
+    @media screen and (max-width: 1024px) {
+      .screen-nav {padding:8px clamp(12px,4vw,32px); gap:12px}
+      .screen-nav .brand {gap:8px; font-size:11px}
+      .btn-print {min-height:44px; flex:none; padding:8px 12px}
+      .deck {margin:16px auto; padding:0 clamp(8px,2vw,18px) 32px; gap:16px}
+      .slide {aspect-ratio:auto; padding:clamp(18px,5vw,42px); gap:28px; overflow:visible}
+      .slide-top,.slide-foot {gap:12px; align-items:baseline; font-size:10px}
+      .slide-top span:last-child,.slide-foot span:last-child {text-align:right}
+      .slide > [style*="grid-template-columns"] {grid-template-columns:minmax(0,1fr) !important; gap:24px !important; height:auto !important}
+      .slide div {min-width:0}
+      .slide svg {max-width:100%; height:auto}
+      .hero-type {font-size:clamp(44px,10vw,68px)}
+      .slide .display-lg {font-size:clamp(27px,6vw,36px) !important}
+      .slide .clearspace-pulse {max-width:100%; padding:20px 24px !important}
+      .slide [style*="gap: 44px"] {gap:16px !important; flex-wrap:wrap}
+      .slide [style*="border-left:"] {border-left:0 !important; padding-left:0 !important}
+      .slide > div:has(> .swatch-anim) {grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:18px 12px !important}
+      .swatch-anim > div:first-child {min-height:80px; margin-bottom:8px !important}
+      .swatch-anim .display-md {font-size:17px !important}
+      .type-float {font-size:clamp(72px,20vw,128px) !important}
+      .mockup-frame img {height:auto !important}
+      .mockup-frame {order:-1}
+      .slide .anim-reveal,.slide .swatch-anim {opacity:1; transform:none}
+    }
   </style>
 </head>
 <body>
