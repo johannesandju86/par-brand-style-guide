@@ -1,0 +1,648 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAR â€” Brand Style Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal: #0F2E34;
+      --terracotta: #C8643C;
+      --sage: #5A7D76;
+      --sand: #F4F0EA;
+      --white: #FFFFFF;
+      --ink: #1A2022;
+      --muted: #7A8488;
+      --line: #EBE9E4;
+      --font-display: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+      --font-body: 'Inter', 'Segoe UI', Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #F3F2EF;
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .screen-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .screen-nav .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+    }
+    .btn-print {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-print:hover { opacity: 0.88; }
+
+    .deck {
+      max-width: 1240px;
+      margin: 44px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+      padding: 0 24px 80px;
+    }
+
+    .slide {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--white);
+      padding: 64px 84px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 14px;
+    }
+    .hero-type {
+      font-family: var(--font-display);
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: var(--teal);
+    }
+    .display-lg {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--teal);
+    }
+    .display-md {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--teal);
+    }
+    .body-lg {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #424C50;
+    }
+    .body-md {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #5A6569;
+    }
+
+    @media print {
+      @page { size: 1280px 720px; margin: 0; }
+      body { background: #fff; }
+      .screen-nav { display: none; }
+      .deck { max-width: none; margin: 0; padding: 0; gap: 0; }
+      .slide {
+        width: 1280px;
+        height: 720px;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .anim-reveal, .swatch-anim { opacity: 1 !important; transform: none !important; animation: none !important; }
+      .k-pillar, .k-loop, .k-stone, .k-text-1, .k-text-2, .k-text-3, .grid-draw line, .clearspace-pulse, .type-float, .type-ticker {
+        animation: none !important; opacity: 1 !important; transform: none !important;
+      }
+    }
+
+    /* Subtle Architectural Animations (Selected Slides Only) */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pillarIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes loopIn {
+      from { opacity: 0; transform: translateX(-14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes stoneIn {
+      from { opacity: 0; transform: scale(0.6); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .cover-pillar { animation: pillarIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+    .cover-loop { animation: loopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
+    .cover-stone { transform-origin: 50px 78px; animation: stoneIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.52s both; }
+    .cover-title { animation: riseIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+
+    .anim-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .anim-reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .swatch-anim {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-visible .swatch-anim:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.05s; }
+    .is-visible .swatch-anim:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.16s; }
+    .is-visible .swatch-anim:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.27s; }
+    .is-visible .swatch-anim:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.38s; }
+
+    .mockup-frame img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mockup-frame:hover img {
+      transform: scale(1.025);
+    }
+
+    /* Creative Kinetic Storytelling Animations */
+    /* 1. Slide 02: Logo Assembly + Synchronized Philosophy Highlight */
+    @keyframes kPillar {
+      0%, 15%, 85%, 100% { transform: translate(0, 0); }
+      30%, 45% { transform: translate(-5px, 0); }
+    }
+    @keyframes kLoop {
+      0%, 15%, 85%, 100% { transform: translate(0, 0); }
+      48%, 63% { transform: translate(6px, -4px); }
+    }
+    @keyframes kStone {
+      0%, 15%, 85%, 100% { transform: translate(0, 0) scale(1); }
+      66%, 80% { transform: translate(4px, 5px) scale(1.08); }
+    }
+    @keyframes kText1 {
+      0%, 22%, 48%, 100% { opacity: 0.55; transform: translateX(0); }
+      28%, 44% { opacity: 1; transform: translateX(6px); }
+    }
+    @keyframes kText2 {
+      0%, 44%, 66%, 100% { opacity: 0.55; transform: translateX(0); }
+      48%, 62% { opacity: 1; transform: translateX(6px); }
+    }
+    @keyframes kText3 {
+      0%, 62%, 84%, 100% { opacity: 0.55; transform: translateX(0); }
+      66%, 80% { opacity: 1; transform: translateX(6px); }
+    }
+    .k-pillar { animation: kPillar 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .k-loop { animation: kLoop 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .k-stone { transform-origin: 50px 78px; animation: kStone 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .k-text-1 { animation: kText1 7.5s ease-in-out infinite; }
+    .k-text-2 { animation: kText2 7.5s ease-in-out infinite; }
+    .k-text-3 { animation: kText3 7.5s ease-in-out infinite; }
+
+    /* 2. Slide 03: Blueprint Grid Draw & Breathing Clearspace */
+    @keyframes gridDraw {
+      0% { stroke-dashoffset: 120; opacity: 0.2; }
+      50% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.85; }
+    }
+    @keyframes clearPulse {
+      0%, 100% { border-color: rgba(200, 100, 60, 0.45); box-shadow: 0 0 0 0 rgba(200, 100, 60, 0); }
+      50% { border-color: rgba(200, 100, 60, 1); box-shadow: 0 0 0 6px rgba(200, 100, 60, 0.08); }
+    }
+    .grid-draw line {
+      stroke-dasharray: 120;
+      animation: gridDraw 3.2s ease-in-out infinite alternate;
+    }
+    .clearspace-pulse {
+      animation: clearPulse 3s ease-in-out infinite;
+    }
+
+    /* 3. Slide 06: Kinetic Typography Specimen & Ticker */
+    @keyframes floatType {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .type-float { animation: floatType 4.5s ease-in-out infinite; }
+    .type-ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 0;
+      margin-top: 24px;
+    }
+    .type-ticker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      animation: tickerMove 22s linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <nav class="screen-nav">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" width="22" height="22">
+        <rect x="16" y="14" width="20" height="72" fill="#0F2E34"/>
+        <path d="M 42 14 H 64 A 24 24 0 0 1 64 62 H 42 V 46 H 64 A 8 8 0 0 0 64 30 H 42 Z" fill="#0F2E34"/>
+        <rect x="42" y="70" width="16" height="16" fill="#C8643C"/>
+      </svg>
+      <span>PAR â€” BRAND STYLE GUIDE</span>
+    </div>
+    <button class="btn-print" onclick="window.print()">Simpan PDF (Ctrl+P)</button>
+  </nav>
+
+  <main class="deck">
+
+    <!-- 01. COVER -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>PT PRAKARSA AMANAH RINTIS</span>
+        <span>BRAND STYLE GUIDE</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.4fr 0.6fr; align-items: end; gap: 40px;">
+        <div class="cover-title">
+          <div class="kicker">VISUAL IDENTITY SYSTEM</div>
+          <h1 class="hero-type">Brand<br/>Style Guide.</h1>
+        </div>
+        <div style="display: flex; justify-content: flex-end;">
+          <svg viewBox="0 0 100 100" width="170" height="170">
+            <rect class="cover-pillar" x="16" y="14" width="20" height="72" fill="#0F2E34"/>
+            <path class="cover-loop" d="M 42 14 H 64 A 24 24 0 0 1 64 62 H 42 V 46 H 64 A 8 8 0 0 0 64 30 H 42 Z" fill="#0F2E34"/>
+            <rect class="cover-stone" x="42" y="70" width="16" height="16" fill="#C8643C"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>PAR â€¢ 2026</span>
+        <span>01</span>
+      </div>
+    </section>
+
+    <!-- 02. BRAND MARK & PHILOSOPHY -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>02 / BRAND MARK</span>
+        <span>GERBANG RINTIS</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 80px; align-items: center;">
+        <div style="display: flex; justify-content: center;">
+          <svg viewBox="0 0 100 100" width="210" height="210" style="overflow: visible;">
+            <rect class="k-pillar" x="16" y="14" width="20" height="72" fill="#0F2E34"/>
+            <path class="k-loop" d="M 42 14 H 64 A 24 24 0 0 1 64 62 H 42 V 46 H 64 A 8 8 0 0 0 64 30 H 42 Z" fill="#0F2E34"/>
+            <rect class="k-stone" x="42" y="70" width="16" height="16" fill="#C8643C"/>
+          </svg>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 28px;">
+          <div>
+            <div class="kicker">FILOSOFI BENTUK</div>
+            <h2 class="display-lg" style="font-size: 36px;">Sederhana, Tegas,<br/>Mudah Diingat.</h2>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 16px;" class="body-lg">
+            <div class="k-text-1"><strong style="color: var(--teal);">Pilar Tegak</strong> â€” Amanah &amp; integritas.</div>
+            <div class="k-text-2"><strong style="color: var(--teal);">Lengkung Maju</strong> â€” Prakarsa &amp; inisiatif.</div>
+            <div class="k-text-3"><strong style="color: var(--terracotta);">Batu Penjuru</strong> â€” Rintis langkah bertahap.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>â€œMERINTIS RUANG, MENJAGA AMANAH.â€</span>
+        <span>02</span>
+      </div>
+    </section>
+
+    <!-- 03. CONSTRUCTION & CLEARSPACE -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>03 / KONSTRUKSI &amp; RUANG BEBAS</span>
+        <span>GRID 100 Ã— 100</span>
+      </div>
+
+      <div class="anim-reveal" style="display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+          <svg viewBox="0 0 120 120" width="250" height="250">
+            <g class="grid-draw" stroke="#D8D4CC" stroke-width="0.6">
+              <line x1="10" y1="24" x2="110" y2="24"/><line x1="10" y1="40" x2="110" y2="40"/>
+              <line x1="10" y1="56" x2="110" y2="56"/><line x1="10" y1="72" x2="110" y2="72"/>
+              <line x1="10" y1="96" x2="110" y2="96"/>
+              <line x1="26" y1="10" x2="26" y2="110"/><line x1="46" y1="10" x2="46" y2="110"/>
+              <line x1="52" y1="10" x2="52" y2="110"/><line x1="98" y1="10" x2="98" y2="110"/>
+            </g>
+            <g transform="translate(10, 10)">
+              <rect x="16" y="14" width="20" height="72" fill="#0F2E34"/>
+              <path d="M 42 14 H 64 A 24 24 0 0 1 64 62 H 42 V 46 H 64 A 8 8 0 0 0 64 30 H 42 Z" fill="#0F2E34"/>
+              <rect x="42" y="70" width="16" height="16" fill="#C8643C"/>
+            </g>
+          </svg>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted);">Pilar 20Ã—72u â€¢ Celah 6u â€¢ R24/R8u â€¢ Kotak 16Ã—16u</div>
+        </div>
+
+        <div>
+          <div class="kicker">CLEARSPACE (1X = LEBAR PILAR)</div>
+          <div class="clearspace-pulse" style="border: 1.5px dashed var(--terracotta); padding: 32px 42px; display: inline-block; position: relative; margin: 8px 0 36px;">
+            <span style="position: absolute; top: 8px; left: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--terracotta);">1X</span>
+            <svg viewBox="0 0 320 90" width="220" height="62">
+              <rect x="16" y="10" width="20" height="72" fill="#0F2E34"/>
+              <path d="M 42 10 H 64 A 24 24 0 0 1 64 58 H 42 V 42 H 64 A 8 8 0 0 0 64 26 H 42 Z" fill="#0F2E34"/>
+              <rect x="42" y="66" width="16" height="16" fill="#C8643C"/>
+              <text x="110" y="56" font-family="'Plus Jakarta Sans', sans-serif" font-size="42" font-weight="800" letter-spacing="5" fill="#0F2E34">PAR</text>
+              <text x="112" y="76" font-family="'Inter', sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.8" fill="#5A7D76">PT PRAKARSA AMANAH RINTIS</text>
+            </svg>
+          </div>
+          <div style="display: flex; gap: 44px;">
+            <div><div class="display-md">28 mm</div><div class="body-md">Min. Cetak</div></div>
+            <div><div class="display-md">110 px</div><div class="body-md">Min. Web</div></div>
+            <div><div class="display-md" style="color: var(--terracotta);">16 px</div><div class="body-md">Min. Simbol</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>FILE VEKTOR: /svg/final/</span>
+        <span>03</span>
+      </div>
+    </section>
+
+    <!-- 04. LOGO VARIATIONS & DON'TS -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>04 / VARIAN &amp; LARANGAN</span>
+        <span>SISTEM LOCKUP</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center;">
+        <div style="display: flex; flex-direction: column; gap: 28px;">
+          <svg viewBox="0 0 420 90" width="380" height="82">
+            <rect x="16" y="10" width="20" height="72" fill="#0F2E34"/>
+            <path d="M 42 10 H 64 A 24 24 0 0 1 64 58 H 42 V 42 H 64 A 8 8 0 0 0 64 26 H 42 Z" fill="#0F2E34"/>
+            <rect x="42" y="66" width="16" height="16" fill="#C8643C"/>
+            <text x="112" y="58" font-family="'Plus Jakarta Sans', sans-serif" font-size="44" font-weight="800" letter-spacing="5" fill="#0F2E34">PAR</text>
+            <line x1="228" y1="20" x2="228" y2="70" stroke="#C8643C" stroke-width="2"/>
+            <text x="246" y="42" font-family="'Inter', sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#0F2E34">PT PRAKARSA</text>
+            <text x="246" y="60" font-family="'Inter', sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#5A7D76">AMANAH RINTIS</text>
+          </svg>
+
+          <div style="background: var(--teal); padding: 24px 28px; display: flex; justify-content: space-between; align-items: center;">
+            <svg viewBox="0 0 340 80" width="260" height="60">
+              <g transform="scale(0.8)"><rect x="16" y="14" width="20" height="72" fill="#F7F5F0"/><path d="M 42 14 H 64 A 24 24 0 0 1 64 62 H 42 V 46 H 64 A 8 8 0 0 0 64 30 H 42 Z" fill="#F7F5F0"/><rect x="42" y="70" width="16" height="16" fill="#C8643C"/></g>
+              <text x="98" y="48" font-family="'Plus Jakarta Sans', sans-serif" font-size="36" font-weight="800" letter-spacing="5" fill="#F7F5F0">PAR</text>
+              <text x="100" y="68" font-family="'Inter', sans-serif" font-size="9" font-weight="600" letter-spacing="2" fill="#9EB5B9">PT PRAKARSA AMANAH RINTIS</text>
+            </svg>
+            <svg viewBox="0 0 100 100" width="34" height="34"><rect x="16" y="14" width="20" height="72" fill="#FFF"/><path d="M 42 14 H 64 A 24 24 0 0 1 64 62 H 42 V 46 H 64 A 8 8 0 0 0 64 30 H 42 Z" fill="#FFF"/><rect x="42" y="70" width="16" height="16" fill="#FFF"/></svg>
+          </div>
+
+          <div style="display: flex; gap: 28px; align-items: center;">
+            <svg viewBox="0 0 100 100" width="38" height="38"><rect x="16" y="14" width="20" height="72" fill="#0F2E34"/><path d="M 42 14 H 64 A 24 24 0 0 1 64 62 H 42 V 46 H 64 A 8 8 0 0 0 64 30 H 42 Z" fill="#0F2E34"/><rect x="42" y="70" width="16" height="16" fill="#0F2E34"/></svg>
+            <svg viewBox="0 0 100 100" width="38" height="38"><rect x="16" y="14" width="20" height="72" fill="#000"/><path d="M 42 14 H 64 A 24 24 0 0 1 64 62 H 42 V 46 H 64 A 8 8 0 0 0 64 30 H 42 Z" fill="#000"/><rect x="42" y="70" width="16" height="16" fill="#000"/></svg>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--muted);">MONOKROM â€¢ HITAM â€¢ PUTIH â€¢ VERTIKAL</span>
+          </div>
+        </div>
+
+        <div style="border-left: 1px solid var(--line); padding-left: 44px;">
+          <div class="kicker">DILARANG</div>
+          <div style="display: flex; flex-direction: column; gap: 16px;" class="body-lg">
+            <div>âœ• Mengubah proporsi &amp; sudut</div>
+            <div>âœ• Mengganti warna di luar palet</div>
+            <div>âœ• Menambah bayangan / efek 3D</div>
+            <div>âœ• Menempatkan di latar ramai</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>GUNAKAN FILE SVG ASLI UNTUK KONSISTENSI</span>
+        <span>04</span>
+      </div>
+    </section>
+
+    <!-- 05. COLOR PALETTE -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>05 / PALET WARNA</span>
+        <span>HEX â€¢ RGB â€¢ CMYK</span>
+      </div>
+
+      <div class="anim-reveal" style="display: grid; grid-template-columns: 1.3fr 1fr 0.7fr 0.7fr; gap: 24px; align-items: stretch; height: 350px;">
+        <div class="swatch-anim" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="flex: 1; background: #0F2E34; margin-bottom: 16px;"></div>
+          <div class="display-md" style="font-size: 20px;">Deep Teal</div>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted);">#0F2E34 â€¢ 15,46,52</div>
+        </div>
+        <div class="swatch-anim" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="flex: 1; background: #C8643C; margin-bottom: 16px;"></div>
+          <div class="display-md" style="font-size: 20px;">Terracotta</div>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted);">#C8643C â€¢ 200,100,60</div>
+        </div>
+        <div class="swatch-anim" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="flex: 1; background: #5A7D76; margin-bottom: 16px;"></div>
+          <div class="display-md" style="font-size: 20px;">Sage</div>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted);">#5A7D76</div>
+        </div>
+        <div class="swatch-anim" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div style="flex: 1; background: #F4F0EA; border: 1px solid var(--line); margin-bottom: 16px;"></div>
+          <div class="display-md" style="font-size: 20px;">Sand &amp; White</div>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted);">#F4F0EA / #FFF</div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>DOMINASI PUTIH 65% â€¢ TEAL 25% â€¢ TERRACOTTA 10%</span>
+        <span>05</span>
+      </div>
+    </section>
+
+    <!-- 06. TYPOGRAPHY -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>06 / TIPOGRAFI</span>
+        <span>SIL OPEN FONT LICENSE</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 64px; align-items: center;">
+        <div>
+          <div class="type-float" style="font-family: var(--font-display); font-size: 128px; font-weight: 800; line-height: 0.9; color: var(--teal); letter-spacing: -0.04em;">Aa</div>
+          <div style="font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--terracotta); margin-top: 18px;">Plus Jakarta Sans</div>
+          <div class="body-md" style="margin-top: 6px;">Display &amp; Judul â€¢ Bobot 700â€“800 â€¢ Fallback: Segoe UI</div>
+          <div class="type-ticker-wrap">
+            <div class="type-ticker">
+              MERINTIS RUANG â€¢ MENJAGA AMANAH â€¢ PRAKARSA â€¢ 0123456789 â€¢ PLUS JAKARTA SANS â€¢ INTER â€¢ JETBRAINS MONO â€¢&nbsp;
+              MERINTIS RUANG â€¢ MENJAGA AMANAH â€¢ PRAKARSA â€¢ 0123456789 â€¢ PLUS JAKARTA SANS â€¢ INTER â€¢ JETBRAINS MONO â€¢&nbsp;
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 36px;">
+          <div style="border-top: 1px solid var(--line); padding-top: 18px;">
+            <div style="font-family: var(--font-body); font-size: 32px; font-weight: 500; color: var(--teal);">Inter Regular</div>
+            <div class="body-md">Teks Isi &amp; Dokumen â€¢ Fallback: Arial</div>
+          </div>
+          <div style="border-top: 1px solid var(--line); padding-top: 18px;">
+            <div style="font-family: var(--font-mono); font-size: 28px; font-weight: 500; color: var(--terracotta);">0123456789</div>
+            <div class="body-md">JetBrains Mono â€¢ Kode &amp; Angka</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>MINIMAL 40% WHITE SPACE DI SETIAP TATA LETAK</span>
+        <span>06</span>
+      </div>
+    </section>
+
+    <!-- 07. STATIONERY & CORPORATE KIT -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>07 / STATIONERY &amp; PROPOSAL</span>
+        <span>IDENTITAS KORPORAT</span>
+      </div>
+
+      <div class="anim-reveal" style="display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 56px; align-items: center;">
+        <div class="mockup-frame" style="overflow: hidden; border: 1px solid var(--line);">
+          <img src="assets/par_stationery_mockup_final_1796919514381.jpg" alt="Mockup Stationery Korporat PAR" style="width: 100%; height: 420px; object-fit: cover; display: block;" />
+        </div>
+
+        <div>
+          <div class="kicker">APLIKASI CETAK</div>
+          <h2 class="display-lg" style="font-size: 34px; margin-bottom: 16px;">Kop Surat &amp;<br/>Kartu Nama.</h2>
+          <p class="body-md">Kertas katun putih bertekstur dengan grid tipis dan kartu nama Deep Teal.</p>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>KOP SURAT A4 â€¢ KARTU NAMA 90Ã—55 MM</span>
+        <span>07</span>
+      </div>
+    </section>
+
+    <!-- 08. DIGITAL & SITE SIGNAGE -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>08 / PRESENTASI &amp; PAPAN PROYEK</span>
+        <span>DIGITAL &amp; TOTEM KAWASAN</span>
+      </div>
+
+      <div class="anim-reveal" style="display: grid; grid-template-columns: 0.65fr 1.35fr; gap: 56px; align-items: center;">
+        <div>
+          <div class="kicker">APLIKASI KAWASAN</div>
+          <h2 class="display-lg" style="font-size: 34px; margin-bottom: 16px;">Presentasi &amp;<br/>Totem Proyek.</h2>
+          <p class="body-md">Tampilan dek digital dan penanda lokasi proyek beraksen Terakota.</p>
+        </div>
+
+        <div class="mockup-frame" style="overflow: hidden; border: 1px solid var(--line);">
+          <img src="assets/par_branding_mockup_1796919461346.jpg" alt="Mockup Presentasi Digital dan Totem Proyek PAR" style="width: 100%; height: 420px; object-fit: cover; display: block;" />
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>DEK 16:9 â€¢ TOTEM ANODIZED MATTE TEAL</span>
+        <span>08</span>
+      </div>
+    </section>
+
+    <!-- 09. FIELD APPLICATIONS (REAL MOCKUP) -->
+    <section class="slide">
+      <div class="slide-top">
+        <span>09 / PERLENGKAPAN LAPANGAN</span>
+        <span>HELM &amp; ROMPI PROYEK</span>
+      </div>
+
+      <div class="anim-reveal" style="display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 56px; align-items: center;">
+        <div class="mockup-frame" style="overflow: hidden; border: 1px solid var(--line);">
+          <img src="assets/par_safety_gear_mockup_1796918835923.jpg" alt="Mockup Helm Putih dan Rompi Teal Reflektor PAR" style="width: 100%; height: 420px; object-fit: cover; display: block;" />
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <div>
+            <div class="kicker">APD RESMI</div>
+            <h2 class="display-lg" style="font-size: 34px; margin-bottom: 14px;">Helm Putih &amp;<br/>Rompi Teal.</h2>
+            <p class="body-md">Identitas lapangan yang bersih, profesional, dan mudah dikenali.</p>
+          </div>
+          <div style="border-top: 1px solid var(--line); padding-top: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--muted);">
+            ASET VEKTOR: /svg/final/
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-foot">
+        <span>PT PRAKARSA AMANAH RINTIS (PAR) â€¢ BRAND STYLE GUIDE</span>
+        <span>09</span>
+      </div>
+    </section>
+
+  </main>
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.anim-reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
+
