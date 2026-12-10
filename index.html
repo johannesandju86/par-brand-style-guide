@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PAR â€” Brand Style Guide</title>
+  <title>PAR — Brand Style Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
@@ -318,6 +318,11 @@
       .mockup-frame {order:-1}
       .slide .anim-reveal,.slide .swatch-anim {opacity:1; transform:none}
     }
+    .slide:first-of-type .slide-top {align-items:flex-start; gap:18px}
+    .slide:first-of-type .slide-top span:first-child {color:var(--teal); font:800 clamp(20px,3.2vw,36px)/1.16 var(--font-display); letter-spacing:-.02em; text-wrap:balance}
+    @media screen and (max-width:600px) {
+      .slide:first-of-type .slide-top {flex-direction:column; gap:8px}
+    }
   </style>
 </head>
 <body>
@@ -328,7 +333,7 @@
         <path d="M 42 14 H 64 A 24 24 0 0 1 64 62 H 42 V 46 H 64 A 8 8 0 0 0 64 30 H 42 Z" fill="#0F2E34"/>
         <rect x="42" y="70" width="16" height="16" fill="#C8643C"/>
       </svg>
-      <span>PAR â€” BRAND STYLE GUIDE</span>
+      <span>PAR — BRAND STYLE GUIDE</span>
     </div>
     <button class="btn-print" onclick="window.print()">Simpan PDF (Ctrl+P)</button>
   </nav>
@@ -357,7 +362,7 @@
       </div>
 
       <div class="slide-foot">
-        <span>PAR â€¢ 2026</span>
+        <span>PAR • 2026</span>
         <span>01</span>
       </div>
     </section>
@@ -384,15 +389,15 @@
             <h2 class="display-lg" style="font-size: 36px;">Sederhana, Tegas,<br/>Mudah Diingat.</h2>
           </div>
           <div style="display: flex; flex-direction: column; gap: 16px;" class="body-lg">
-            <div class="k-text-1"><strong style="color: var(--teal);">Pilar Tegak</strong> â€” Amanah &amp; integritas.</div>
-            <div class="k-text-2"><strong style="color: var(--teal);">Lengkung Maju</strong> â€” Prakarsa &amp; inisiatif.</div>
-            <div class="k-text-3"><strong style="color: var(--terracotta);">Batu Penjuru</strong> â€” Rintis langkah bertahap.</div>
+            <div class="k-text-1"><strong style="color: var(--teal);">Pilar Tegak</strong> — Amanah &amp; integritas.</div>
+            <div class="k-text-2"><strong style="color: var(--teal);">Lengkung Maju</strong> — Prakarsa &amp; inisiatif.</div>
+            <div class="k-text-3"><strong style="color: var(--terracotta);">Batu Penjuru</strong> — Rintis langkah bertahap.</div>
           </div>
         </div>
       </div>
 
       <div class="slide-foot">
-        <span>â€œMERINTIS RUANG, MENJAGA AMANAH.â€</span>
+        <span>“MERINTIS RUANG, MENJAGA AMANAH.”</span>
         <span>02</span>
       </div>
     </section>
@@ -401,7 +406,7 @@
     <section class="slide">
       <div class="slide-top">
         <span>03 / KONSTRUKSI &amp; RUANG BEBAS</span>
-        <span>GRID 100 Ã— 100</span>
+        <span>GRID 100 × 100</span>
       </div>
 
       <div class="anim-reveal" style="display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;">
@@ -420,7 +425,7 @@
               <rect x="42" y="70" width="16" height="16" fill="#C8643C"/>
             </g>
           </svg>
-          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted);">Pilar 20Ã—72u â€¢ Celah 6u â€¢ R24/R8u â€¢ Kotak 16Ã—16u</div>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted);">Pilar 20×72u • Celah 6u • R24/R8u • Kotak 16×16u</div>
         </div>
 
         <div>
@@ -480,17 +485,17 @@
           <div style="display: flex; gap: 28px; align-items: center;">
             <svg viewBox="0 0 100 100" width="38" height="38"><rect x="16" y="14" width="20" height="72" fill="#0F2E34"/><path d="M 42 14 H 64 A 24 24 0 0 1 64 62 H 42 V 46 H 64 A 8 8 0 0 0 64 30 H 42 Z" fill="#0F2E34"/><rect x="42" y="70" width="16" height="16" fill="#0F2E34"/></svg>
             <svg viewBox="0 0 100 100" width="38" height="38"><rect x="16" y="14" width="20" height="72" fill="#000"/><path d="M 42 14 H 64 A 24 24 0 0 1 64 62 H 42 V 46 H 64 A 8 8 0 0 0 64 30 H 42 Z" fill="#000"/><rect x="42" y="70" width="16" height="16" fill="#000"/></svg>
-            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--muted);">MONOKROM â€¢ HITAM â€¢ PUTIH â€¢ VERTIKAL</span>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--muted);">MONOKROM • HITAM • PUTIH • VERTIKAL</span>
           </div>
         </div>
 
         <div style="border-left: 1px solid var(--line); padding-left: 44px;">
           <div class="kicker">DILARANG</div>
           <div style="display: flex; flex-direction: column; gap: 16px;" class="body-lg">
-            <div>âœ• Mengubah proporsi &amp; sudut</div>
-            <div>âœ• Mengganti warna di luar palet</div>
-            <div>âœ• Menambah bayangan / efek 3D</div>
-            <div>âœ• Menempatkan di latar ramai</div>
+            <div>✕ Mengubah proporsi &amp; sudut</div>
+            <div>✕ Mengganti warna di luar palet</div>
+            <div>✕ Menambah bayangan / efek 3D</div>
+            <div>✕ Menempatkan di latar ramai</div>
           </div>
         </div>
       </div>
@@ -505,19 +510,19 @@
     <section class="slide">
       <div class="slide-top">
         <span>05 / PALET WARNA</span>
-        <span>HEX â€¢ RGB â€¢ CMYK</span>
+        <span>HEX • RGB • CMYK</span>
       </div>
 
       <div class="anim-reveal" style="display: grid; grid-template-columns: 1.3fr 1fr 0.7fr 0.7fr; gap: 24px; align-items: stretch; height: 350px;">
         <div class="swatch-anim" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div style="flex: 1; background: #0F2E34; margin-bottom: 16px;"></div>
           <div class="display-md" style="font-size: 20px;">Deep Teal</div>
-          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted);">#0F2E34 â€¢ 15,46,52</div>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted);">#0F2E34 • 15,46,52</div>
         </div>
         <div class="swatch-anim" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div style="flex: 1; background: #C8643C; margin-bottom: 16px;"></div>
           <div class="display-md" style="font-size: 20px;">Terracotta</div>
-          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted);">#C8643C â€¢ 200,100,60</div>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--muted);">#C8643C • 200,100,60</div>
         </div>
         <div class="swatch-anim" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div style="flex: 1; background: #5A7D76; margin-bottom: 16px;"></div>
@@ -532,7 +537,7 @@
       </div>
 
       <div class="slide-foot">
-        <span>DOMINASI PUTIH 65% â€¢ TEAL 25% â€¢ TERRACOTTA 10%</span>
+        <span>DOMINASI PUTIH 65% • TEAL 25% • TERRACOTTA 10%</span>
         <span>05</span>
       </div>
     </section>
@@ -548,11 +553,11 @@
         <div>
           <div class="type-float" style="font-family: var(--font-display); font-size: 128px; font-weight: 800; line-height: 0.9; color: var(--teal); letter-spacing: -0.04em;">Aa</div>
           <div style="font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--terracotta); margin-top: 18px;">Plus Jakarta Sans</div>
-          <div class="body-md" style="margin-top: 6px;">Display &amp; Judul â€¢ Bobot 700â€“800 â€¢ Fallback: Segoe UI</div>
+          <div class="body-md" style="margin-top: 6px;">Display &amp; Judul • Bobot 700–800 • Fallback: Segoe UI</div>
           <div class="type-ticker-wrap">
             <div class="type-ticker">
-              MERINTIS RUANG â€¢ MENJAGA AMANAH â€¢ PRAKARSA â€¢ 0123456789 â€¢ PLUS JAKARTA SANS â€¢ INTER â€¢ JETBRAINS MONO â€¢&nbsp;
-              MERINTIS RUANG â€¢ MENJAGA AMANAH â€¢ PRAKARSA â€¢ 0123456789 â€¢ PLUS JAKARTA SANS â€¢ INTER â€¢ JETBRAINS MONO â€¢&nbsp;
+              MERINTIS RUANG • MENJAGA AMANAH • PRAKARSA • 0123456789 • PLUS JAKARTA SANS • INTER • JETBRAINS MONO •&nbsp;
+              MERINTIS RUANG • MENJAGA AMANAH • PRAKARSA • 0123456789 • PLUS JAKARTA SANS • INTER • JETBRAINS MONO •&nbsp;
             </div>
           </div>
         </div>
@@ -560,11 +565,11 @@
         <div style="display: flex; flex-direction: column; gap: 36px;">
           <div style="border-top: 1px solid var(--line); padding-top: 18px;">
             <div style="font-family: var(--font-body); font-size: 32px; font-weight: 500; color: var(--teal);">Inter Regular</div>
-            <div class="body-md">Teks Isi &amp; Dokumen â€¢ Fallback: Arial</div>
+            <div class="body-md">Teks Isi &amp; Dokumen • Fallback: Arial</div>
           </div>
           <div style="border-top: 1px solid var(--line); padding-top: 18px;">
             <div style="font-family: var(--font-mono); font-size: 28px; font-weight: 500; color: var(--terracotta);">0123456789</div>
-            <div class="body-md">JetBrains Mono â€¢ Kode &amp; Angka</div>
+            <div class="body-md">JetBrains Mono • Kode &amp; Angka</div>
           </div>
         </div>
       </div>
@@ -595,7 +600,7 @@
       </div>
 
       <div class="slide-foot">
-        <span>KOP SURAT A4 â€¢ KARTU NAMA 90Ã—55 MM</span>
+        <span>KOP SURAT A4 • KARTU NAMA 90×55 MM</span>
         <span>07</span>
       </div>
     </section>
@@ -620,7 +625,7 @@
       </div>
 
       <div class="slide-foot">
-        <span>DEK 16:9 â€¢ TOTEM ANODIZED MATTE TEAL</span>
+        <span>DEK 16:9 • TOTEM ANODIZED MATTE TEAL</span>
         <span>08</span>
       </div>
     </section>
@@ -650,7 +655,7 @@
       </div>
 
       <div class="slide-foot">
-        <span>PT PRAKARSA AMANAH RINTIS (PAR) â€¢ BRAND STYLE GUIDE</span>
+        <span>PT PRAKARSA AMANAH RINTIS (PAR) • BRAND STYLE GUIDE</span>
         <span>09</span>
       </div>
     </section>
